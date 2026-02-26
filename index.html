@@ -1,0 +1,286 @@
+import React, { useState } from 'react';
+import { Shield, Heart, Users, Award, ChevronRight, RefreshCcw, BookOpen, Star, AlertCircle, MessageCircle } from 'lucide-react';
+
+const questions = [
+  {
+    id: 1,
+    theme: 'Tình cảm tuổi học trò & Mạng xã hội',
+    icon: <Heart className="w-8 h-8 text-pink-500" />,
+    situation: "Em và một bạn lớp khác đang có tình cảm với nhau. Gần đây hai người cãi vã. Bạn kia bất ngờ đăng một dòng trạng thái (status) bâng quơ nhưng có ý trách móc, 'đá đểu' và cố tình tag tên em trên Facebook. Các bạn trong khối bắt đầu bàn tán và chụp màn hình gửi vào group lớp 11A4.",
+    options: [
+      {
+        text: "Lập tức đăng một status khác 'bóc phốt' lại những tật xấu của bạn kia, đồng thời rủ hội bạn thân lớp 11A4 vào bình luận bênh vực mình để không bị lép vế.",
+        points: 0,
+        feedback: "Dừng lại một chút nào em! Việc mang chuyện cá nhân lên mạng để 'đấu tố' không giúp giải quyết vấn đề mà còn tạo ra bạo lực mạng. Thầy/Cô hiểu em đang rất tức giận và muốn bảo vệ danh dự, nhưng 'chuyện bé xé ra to' trên không gian mạng sẽ làm tổn thương cả hai và ảnh hưởng đến hình ảnh học sinh Gia Viễn B. Hãy học cách giữ bình tĩnh nhé!"
+      },
+      {
+        text: "Tức giận nhưng im lặng. Lập tức block (chặn) Facebook, Zalo, cắt đứt mọi liên lạc và tránh mặt bạn ấy ở trường. Ai hỏi cũng không nói.",
+        points: 5,
+        feedback: "Thầy/Cô ghi nhận việc em đã biết kiềm chế, không làm ầm ĩ trên mạng xã hội. Tuy nhiên, việc trốn tránh và 'chiến tranh lạnh' không giải quyết được gốc rễ vấn đề. Trong tình cảm hay tình bạn, sự im lặng đôi khi là con dao sắc nhất. Hãy dũng cảm đối mặt để giải quyết dứt điểm em nhé!"
+      },
+      {
+        text: "Giữ im lặng trên mạng xã hội. Nhắn tin riêng hẹn bạn ấy ra ghế đá sân trường hoặc quán nước sau giờ học để nói chuyện thẳng thắn, giải quyết những hiểu lầm một cách văn minh.",
+        points: 10,
+        feedback: "Tuyệt vời! Thầy/Cô rất tự hào về sự trưởng thành của em. Em đã biết cách phân định rạch ròi giữa thế giới ảo và đời thực. Giải quyết mâu thuẫn trực tiếp, kín đáo và tôn trọng lẫn nhau chính là biểu hiện của một học sinh 11A4 văn minh, thanh lịch. Hãy cứ phát huy cách ứng xử này nhé!"
+      }
+    ]
+  },
+  {
+    id: 2,
+    theme: 'Cám dỗ thời đại số: Tệ nạn & Bỏ học',
+    icon: <AlertCircle className="w-8 h-8 text-red-500" />,
+    situation: "Chiều thứ 6 có lịch học phụ đạo môn Toán. Một nhóm bạn rủ em cúp học đi đánh bi-a. Đáng chú ý, các bạn còn khoe một ứng dụng 'Tài xỉu' trên điện thoại, bảo rằng 'vừa đánh bi-a vừa bấm điện thoại kiếm tiền dễ lắm, không cần học đâu', và xúi em tải app để chơi thử.",
+    options: [
+      {
+        text: "Tò mò nên đồng ý đi theo đánh bi-a. Nhủ thầm trong bụng là mình chỉ tải app về xem cho biết chứ tuyệt đối không nạp tiền chơi.",
+        points: 0,
+        feedback: "Nguy hiểm quá em ơi! Các ứng dụng cờ bạc online (Tài xỉu) được thiết kế bằng các thuật toán tâm lý để gây nghiện. 'Chỉ xem cho biết' chính là bước đầu tiên rơi vào cạm bẫy. Thầy/Cô rất lo lắng nếu em giữ suy nghĩ chủ quan này. Cờ bạc online có thể phá hủy tương lai của em và gia đình đấy. Tuyệt đối tránh xa nhé!"
+      },
+      {
+        text: "Từ chối khéo là 'Nay tao bận việc nhà' để không đi theo, nhưng cũng không khuyên can gì các bạn vì sợ mất lòng. Sau đó tự đi về nhà ngủ thay vì đi học Toán.",
+        points: 5,
+        feedback: "Tốt lắm vì em đã không sa ngã vào lời rủ rê cờ bạc. Thầy/Cô khen ngợi em điểm này! Tuy nhiên, em vẫn quyết định trốn học phụ đạo. Hơn nữa, là bạn bè, nếu thấy bạn mình dính vào cờ bạc mạng, một lời khuyên chân thành dù khó nghe vẫn rất cần thiết. Lần sau hãy dũng cảm hơn và nhớ đến lớp đầy đủ nhé!"
+      },
+      {
+        text: "Kiên quyết từ chối. Nhắc nhở các bạn rằng: 'Tài xỉu mạng toàn là lừa đảo, công an bắt được là mang tội đấy. Sắp thi rồi, đi học đi'. Sau đó xách balo đến lớp học Toán.",
+        points: 10,
+        feedback: "Rất xuất sắc! Một điểm 10 tròn trĩnh cho bản lĩnh của em. Em không chỉ bảo vệ được bản thân trước cám dỗ của tệ nạn thời đại số, có kỷ luật học tập tốt, mà còn thể hiện tình bạn đúng nghĩa khi dám thẳng thắn khuyên can bạn bè. Lớp 11A4 rất cần những người có tư duy vững vàng như em!"
+      }
+    ]
+  },
+  {
+    id: 3,
+    theme: 'Mối quan hệ gia đình & Khoảng cách thế hệ',
+    icon: <Users className="w-8 h-8 text-blue-500" />,
+    situation: "Em đang rất áp lực vì bài tập nhiều. Em cầm điện thoại để tìm tài liệu trên mạng và nhắn tin hỏi bài bạn. Bố mẹ đi làm về thấy vậy, chưa hiểu đầu đuôi đã la mắng: 'Suốt ngày cắm mặt vào điện thoại, lười biếng, chả chịu học hành gì cả!'.",
+    options: [
+      {
+        text: "Bực tức cãi lại ngay: 'Bố mẹ chả hiểu gì cả! Con đang học chứ có chơi đâu!' rồi vùng vằng đóng sầm cửa phòng lại. Lên TikTok đăng video buồn bã về việc 'không ai hiểu mình'.",
+        points: 0,
+        feedback: "Thầy/Cô rất hiểu cảm giác tủi thân của em khi bị hàm oan. Nhưng em à, cách phản ứng gay gắt và đăng lên mạng xã hội không làm bố mẹ hiểu em hơn, mà chỉ đào sâu thêm khoảng cách thế hệ. Đừng để cảm xúc bốc đồng làm sứt mẻ tình cảm gia đình. Chúng ta cần học cách làm chủ cảm xúc nhé."
+      },
+      {
+        text: "Im lặng không nói gì, tắt điện thoại úp xuống bàn, mặt hầm hầm tỏ vẻ khó chịu. Sau đó lầm lì ít nói với bố mẹ suốt mấy ngày liền để phản đối.",
+        points: 5,
+        feedback: "Sự kìm nén của em giúp tránh được một cuộc cãi vã to tiếng, đó là một điểm cộng. Nhưng sự im lặng lầm lì sẽ tạo ra không khí ngột ngạt trong nhà. Bố mẹ có thể không hiểu công nghệ bằng chúng ta, họ lo lắng cũng xuất phát từ tình thương. Hãy mở lòng ra một chút nhé."
+      },
+      {
+        text: "Hít một hơi thật sâu, đặt điện thoại xuống. Nhẹ nhàng giải thích: 'Bố mẹ ơi con đang tra tài liệu môn Hóa và hỏi bài bạn'. Sau đó chủ động mở màn hình cho bố mẹ xem và hứa học xong sẽ cất điện thoại.",
+        points: 10,
+        feedback: "Cô/Thầy thực sự xúc động trước cách xử lý của em. Rất tinh tế, điềm đạm và thấu cảm! Em đã chứng minh được mình đã trưởng thành. Bằng cách giao tiếp nhẹ nhàng và minh bạch, em đã xóa bỏ được hiểu lầm và giúp bố mẹ yên tâm hơn về thế giới số của con cái. Gia đình là số 1, em đã làm rất tốt!"
+      }
+    ]
+  }
+];
+
+export default function App() {
+  const [gameState, setGameState] = useState('intro'); // intro, playing, feedback, result
+  const [currentQIndex, setCurrentQIndex] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selectedOption, setSelectedOption] = useState(null);
+
+  const startGame = () => {
+    setGameState('playing');
+    setCurrentQIndex(0);
+    setScore(0);
+  };
+
+  const handleOptionSelect = (option) => {
+    setSelectedOption(option);
+    setGameState('feedback');
+    setScore(prev => prev + option.points);
+  };
+
+  const nextQuestion = () => {
+    if (currentQIndex < questions.length - 1) {
+      setCurrentQIndex(prev => prev + 1);
+      setGameState('playing');
+    } else {
+      setGameState('result');
+    }
+  };
+
+  const getEvaluation = (totalScore) => {
+    if (totalScore === 30) return { title: "Học sinh gương mẫu", desc: "Em là niềm tự hào của lớp 11A4 và trường THPT Gia Viễn B. Bản lĩnh, văn minh và thấu cảm!", color: "text-green-600" };
+    if (totalScore >= 20) return { title: "Học sinh trưởng thành", desc: "Em đã có nhận thức rất tốt, chỉ cần điều chỉnh một chút xíu về kỹ năng giao tiếp là hoàn hảo!", color: "text-blue-600" };
+    if (totalScore >= 10) return { title: "Cần rèn luyện thêm", desc: "Em đang trong quá trình trưởng thành. Hãy bình tĩnh hơn và nghĩ đến hậu quả trước khi hành động nhé.", color: "text-orange-500" };
+    return { title: "Báo động đỏ!", desc: "Em cần thay đổi ngay tư duy và thái độ. Đừng ngại tìm gặp Thầy/Cô chủ nhiệm để được chia sẻ và tư vấn nhé.", color: "text-red-600" };
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-800 selection:bg-blue-200">
+      {/* Header */}
+      <header className="bg-blue-800 text-white p-4 shadow-md">
+        <div className="max-w-4xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Shield className="w-8 h-8 text-yellow-400" />
+            <div>
+              <h1 className="font-bold text-lg md:text-xl">Trường THPT Gia Viễn B</h1>
+              <p className="text-blue-200 text-sm">Lớp 11A4 - Văn hóa ứng xử thời đại số</p>
+            </div>
+          </div>
+          {gameState !== 'intro' && (
+            <div className="bg-blue-700 px-4 py-2 rounded-full font-bold flex items-center gap-2">
+              <Award className="w-5 h-5 text-yellow-400" />
+              Điểm: {score}
+            </div>
+          )}
+        </div>
+      </header>
+
+      <main className="max-w-3xl mx-auto p-4 md:p-8 mt-4">
+        
+        {/* Intro Screen */}
+        {gameState === 'intro' && (
+          <div className="bg-white rounded-2xl shadow-xl overflow-hidden animate-fade-in">
+            <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-8 text-center text-white">
+              <BookOpen className="w-16 h-16 mx-auto mb-4 text-blue-200" />
+              <h2 className="text-3xl font-bold mb-2">Hành Trình Trưởng Thành</h2>
+              <p className="text-lg opacity-90">Cùng Giáo Viên Chủ Nhiệm Xây Dựng Văn Hóa Ứng Xử</p>
+            </div>
+            <div className="p-8">
+              <p className="text-lg leading-relaxed mb-6 text-justify">
+                Chào mừng các em học sinh lớp <strong>11A4</strong>! Trong thời đại số, mỗi cú click chuột hay mỗi quyết định của chúng ta đều có thể để lại hậu quả lớn. 
+                Tựa game nhỏ này mang đến 3 tình huống rất thực tế mà các em có thể gặp phải. Hãy hóa thân vào nhân vật, suy nghĩ kỹ và đưa ra lựa chọn của mình nhé.
+              </p>
+              <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-8 rounded-r-lg">
+                <p className="font-medium text-yellow-800">
+                  💡 Thầy/Cô không đánh giá để phạt các em, mà để hiểu và đồng hành cùng các em vượt qua những bão giông của tuổi 17!
+                </p>
+              </div>
+              <button 
+                onClick={startGame}
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-xl transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-2 text-lg"
+              >
+                Bắt đầu thử thách <ChevronRight className="w-6 h-6" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Playing Screen */}
+        {gameState === 'playing' && (
+          <div className="animate-fade-in">
+            <div className="mb-6 flex items-center gap-4">
+              <span className="bg-blue-100 text-blue-800 font-bold px-4 py-2 rounded-full text-sm flex items-center gap-2">
+                Tình huống {currentQIndex + 1}/3
+              </span>
+              <span className="text-slate-500 font-medium flex items-center gap-2">
+                {questions[currentQIndex].icon} {questions[currentQIndex].theme}
+              </span>
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8 mb-6 border-t-4 border-blue-500">
+              <h3 className="text-xl md:text-2xl font-semibold leading-relaxed mb-4">
+                {questions[currentQIndex].situation}
+              </h3>
+              <p className="text-slate-500 italic mb-6">"Em sẽ làm gì trong tình huống này?"</p>
+
+              <div className="space-y-4">
+                {questions[currentQIndex].options.map((option, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => handleOptionSelect(option)}
+                    className="w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-blue-400 hover:bg-blue-50 transition-all group"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="bg-slate-100 group-hover:bg-blue-500 group-hover:text-white w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0 transition-colors">
+                        {String.fromCharCode(65 + idx)}
+                      </div>
+                      <span className="text-lg leading-relaxed mt-1">{option.text}</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Feedback Screen */}
+        {gameState === 'feedback' && selectedOption && (
+          <div className="animate-fade-in bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div className={`p-6 text-white flex justify-between items-center ${
+              selectedOption.points === 10 ? 'bg-green-600' : 
+              selectedOption.points === 5 ? 'bg-blue-500' : 'bg-orange-500'
+            }`}>
+              <div className="flex items-center gap-3">
+                <MessageCircle className="w-8 h-8" />
+                <h2 className="text-2xl font-bold">Lời nhắn từ GVCN</h2>
+              </div>
+              <div className="bg-white/20 px-4 py-2 rounded-lg font-bold">
+                +{selectedOption.points} điểm
+              </div>
+            </div>
+
+            <div className="p-8">
+              <div className="mb-6 pb-6 border-b border-slate-100">
+                <p className="text-sm text-slate-500 uppercase tracking-wider font-semibold mb-2">Lựa chọn của em:</p>
+                <p className="text-lg text-slate-700 italic border-l-4 border-slate-300 pl-4">
+                  "{selectedOption.text}"
+                </p>
+              </div>
+
+              <div className="flex gap-4 items-start mb-8">
+                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <Star className={`w-6 h-6 ${
+                    selectedOption.points === 10 ? 'text-green-500' : 
+                    selectedOption.points === 5 ? 'text-blue-500' : 'text-orange-500'
+                  }`} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-lg mb-2">Đánh giá & Khuyên nhủ:</h4>
+                  <p className="text-lg leading-relaxed text-slate-700">
+                    {selectedOption.feedback}
+                  </p>
+                </div>
+              </div>
+
+              <button 
+                onClick={nextQuestion}
+                className="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 px-8 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 text-lg"
+              >
+                {currentQIndex < questions.length - 1 ? "Tiếp tục tình huống tiếp theo" : "Xem kết quả cuối cùng"}
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Result Screen */}
+        {gameState === 'result' && (
+          <div className="bg-white rounded-2xl shadow-xl p-8 text-center animate-fade-in">
+            <Award className={`w-24 h-24 mx-auto mb-6 ${getEvaluation(score).color}`} />
+            <h2 className="text-4xl font-bold mb-2">Tổng điểm: {score}/30</h2>
+            <h3 className={`text-2xl font-bold mb-6 ${getEvaluation(score).color}`}>
+              {getEvaluation(score).title}
+            </h3>
+            
+            <div className="bg-slate-50 p-6 rounded-xl mb-8">
+              <p className="text-lg leading-relaxed text-slate-700 italic">
+                "{getEvaluation(score).desc} Dù điểm số thế nào, quan trọng nhất là các em đã có cơ hội nhìn nhận lại bản thân. Lớp 11A4 là một tập thể, và Thầy/Cô luôn ở đây để hỗ trợ các em vững bước trong thời đại số này."
+              </p>
+            </div>
+
+            <button 
+              onClick={startGame}
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full transition-all shadow-md flex items-center justify-center gap-2 mx-auto"
+            >
+              <RefreshCcw className="w-5 h-5" /> Chơi lại từ đầu
+            </button>
+          </div>
+        )}
+
+      </main>
+
+      <style dangerouslySetInnerHTML={{__html: `
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+          animation: fadeIn 0.4s ease-out forwards;
+        }
+      `}} />
+    </div>
+  );
+}
